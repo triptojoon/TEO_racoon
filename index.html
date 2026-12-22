@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>너구리 어드벤처</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <canvas id="game" width="800" height="600" aria-label="너구리 어드벤처 게임 화면"></canvas>
+  <p class="help"><kbd>←</kbd> <kbd>→</kbd> 이동 <kbd>Space</kbd> 점프, 공중에서 한 번 더</p>
+  <div class="touch">
+    <button data-key="ArrowLeft" aria-label="왼쪽">◀</button>
+    <button data-key="ArrowRight" aria-label="오른쪽">▶</button>
+    <button data-key="Space" class="jump">점프</button>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

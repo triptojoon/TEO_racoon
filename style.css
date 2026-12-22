@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center; padding: 16px;
+  background: #24413a; color: #e9f3ea;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+main { width: min(800px, 100%, calc((100vh - 90px) * 4 / 3)); }
+canvas { display: block; width: 100%; height: auto; border-radius: 10px; touch-action: none; }
+.help { margin: 14px 0 0; text-align: center; }
+kbd {
+  display: inline-block; padding: 2px 9px; margin-left: 10px;
+  background: #e9f3ea; color: #24413a; border-radius: 5px; font: inherit; font-weight: 700;
+}
+.touch { display: none; gap: 10px; margin-top: 14px; }
+.touch button {
+  flex: 1; min-height: 64px; border: 0; border-radius: 10px;
+  background: #e9f3ea; color: #24413a; font: 700 20px inherit; font-family: inherit;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.touch .jump { flex: 2; background: #ffd700; }
+.touch button:active { filter: brightness(.85); }
+@media (pointer: coarse) { .touch { display: flex; } .help { display: none; } }
