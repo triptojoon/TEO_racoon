@@ -57,6 +57,7 @@ class Player {
 }
 
 let stageLevel = 1, cleared = false, facing = 1;
+let playFrames = 0; // 1스테이지 시작부터 센 시간. 다시 도전해도 계속 흐른다.
 let player, obstacles, acorns, goal;
 const held = { ArrowLeft: false, ArrowRight: false };
 
@@ -64,7 +65,12 @@ const toRect = ([x, y, w, h]) => ({ x, y, w, h });
 
 function loadStage() {
   const s = STAGES[stageLevel - 1];
-  if (!s) { cleared = true; return; }
+  if (!s) {
+    cleared = true;
+    // Teo Games 홈페이지 랭킹용: 전체 완주 시간(ms)
+    dispatchEvent(new CustomEvent('teogames:score', { detail: { board: 'clear', value: Math.round(playFrames * 1000 / FPS) } }));
+    return;
+  }
   player = new Player();
   obstacles = s.obstacles.map(toRect);
   acorns = s.acorns.map(([x, y]) => ({ x, y, w: 20, h: 20 }));
@@ -74,11 +80,13 @@ function loadStage() {
 function restart() {
   stageLevel = 1;
   cleared = false;
+  playFrames = 0;
   loadStage();
 }
 
 function step() {
   if (cleared) return;
+  playFrames++;
   player.changeX = (held.ArrowRight - held.ArrowLeft) * MOVE_SPEED;
   if (player.changeX) facing = Math.sign(player.changeX);
   player.update();
@@ -202,6 +210,7 @@ function draw() {
   drawBackground();
   if (cleared) {
     text('모든 스테이지를 클리어했습니다!', 400, 250, 40);
+    text(`기록 ${(playFrames / FPS).toFixed(2)}초`, 400, 195, 30);
     text('Space 키를 누르거나 화면을 눌러 다시 시작', 400, 305, 22);
     ctx.save();
     ctx.translate(400 - 60, 380);
@@ -215,6 +224,7 @@ function draw() {
   acorns.forEach(drawAcorn);
   drawRacoon(player);
   text(`스테이지 ${stageLevel} / ${STAGES.length}`, 20, 40, 22, 'left');
+  text(`${(playFrames / FPS).toFixed(1)}초`, 780, 40, 22, 'right');
 }
 
 // ---------- 입력 ----------
